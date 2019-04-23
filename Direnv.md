@@ -23,13 +23,16 @@ layout_virtualenvwrapper() {
 `$project/.direnv`:
 
 ```bash
-layout virtualenvwrapper fwaste
-eval "$(lorri direnv)"
+export MY_VAR=foo
+
+eval "$(lorri direnv)" # needs to be first so that we can override python in virtualenv
+layout virtualenvwrapper $project
 unset SOURCE_DATE_EPOCH
+
 ```
 
 Run
 
 ```bash
-virtualenv $WORKON_HOME/fwaste
+virtualenv $WORKON_HOME/$project
 ```
